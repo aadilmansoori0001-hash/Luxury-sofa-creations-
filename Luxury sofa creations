@@ -1,0 +1,752 @@
+const colors = {
+primary: "#1A1611",
+secondary: "#2D2620",
+gold: "#D4AF37",
+lightGold: "#F4E5C2",
+darkGold: "#B8941E",
+white: "#FFFFFF",
+lightGray: "#F5F5F5",
+gray: "#9E9E9E",
+darkGray: "#4A4A4A",
+background: "#0D0D0D",
+};
+
+export default colors;
+constants/products.ts
+export type Product = {
+id: string;
+name: string;
+category: "sofa" | "bed";
+price: string;
+description: string;
+image: string;
+features: string[];
+};
+
+export const products: Product[] = [
+{
+  id: "1",
+  name: "Royal Chesterfield Sofa",
+  category: "sofa",
+  price: "Custom Quote",
+  description: "Handcrafted luxury sofa with premium leather upholstery and tufted details. Perfect for sophisticated living spaces.",
+  image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80",
+  features: ["Premium Leather", "Tufted Design", "Custom Colors", "Handcrafted"],
+},
+{
+  id: "2",
+  name: "Contemporary Velvet Sofa",
+  category: "sofa",
+  price: "Custom Quote",
+  description: "Modern elegance meets comfort with plush velvet upholstery and sleek design lines.",
+  image: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80",
+  features: ["Velvet Upholstery", "Modern Design", "Custom Dimensions", "Multiple Colors"],
+},
+{
+  id: "3",
+  name: "Classic Tufted Bed",
+  category: "bed",
+  price: "Custom Quote",
+  description: "Luxurious bed frame with elegant tufted headboard. Made to order in your choice of fabric.",
+  image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80",
+  features: ["Tufted Headboard", "Premium Fabric", "All Sizes Available", "Custom Design"],
+},
+{
+  id: "4",
+  name: "Modular L-Shape Sofa",
+  category: "sofa",
+  price: "Custom Quote",
+  description: "Versatile modular sofa system that adapts to your space. Ultimate comfort and style combined.",
+  image: "https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=800&q=80",
+  features: ["Modular Design", "Premium Cushions", "Configurable", "Durable Frame"],
+},
+{
+  id: "5",
+  name: "Upholstered Platform Bed",
+  category: "bed",
+  price: "Custom Quote",
+  description: "Contemporary platform bed with luxurious upholstered frame. Perfect centerpiece for any bedroom.",
+  image: "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=800&q=80",
+  features: ["Platform Design", "Upholstered Frame", "Storage Options", "Custom Fabrics"],
+},
+{
+  id: "6",
+  name: "Italian Leather Sofa",
+  category: "sofa",
+  price: "Custom Quote",
+  description: "Premium Italian leather sofa with exceptional craftsmanship. Timeless elegance for discerning tastes.",
+  image: "https://images.unsplash.com/photo-1550254478-ead40cc54513?w=800&q=80",
+  features: ["Italian Leather", "Handcrafted", "Lifetime Quality", "Classic Design"],
+},
+{
+  id: "7",
+  name: "King Canopy Bed",
+  category: "bed",
+  price: "Custom Quote",
+  description: "Majestic canopy bed frame that makes a statement. Crafted with attention to every detail.",
+  image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&q=80",
+  features: ["Canopy Frame", "Solid Wood", "King Size", "Luxury Finish"],
+},
+{
+  id: "8",
+  name: "Scandinavian Sofa",
+  category: "sofa",
+  price: "Custom Quote",
+  description: "Clean lines and minimalist design with maximum comfort. Perfect for modern interiors.",
+  image: "https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&q=80",
+  features: ["Minimalist Design", "High Comfort", "Sustainable Materials", "Custom Colors"],
+},
+];
+app/(tabs)/_layout.tsx
+import { Tabs } from "expo-router";
+import { Home, Package, Calendar, Phone } from "lucide-react-native";
+import React from "react";
+
+import colors from "@/constants/colors";
+
+export default function TabLayout() {
+return (
+  <Tabs
+    screenOptions={{
+      tabBarActiveTintColor: colors.gold,
+      tabBarInactiveTintColor: colors.gray,
+      headerShown: false,
+      tabBarStyle: {
+        backgroundColor: colors.primary,
+        borderTopColor: colors.secondary,
+        borderTopWidth: 1,
+      },
+      tabBarLabelStyle: {
+        fontSize: 12,
+        fontWeight: "600",
+      },
+    }}
+  >
+    <Tabs.Screen
+      name="index"
+      options={{
+        title: "Home",
+        tabBarIcon: ({ color }) => <Home size={24} color={color} />,
+      }}
+    />
+    <Tabs.Screen
+      name="products"
+      options={{
+        title: "Products",
+        tabBarIcon: ({ color }) => <Package size={24} color={color} />,
+      }}
+    />
+    <Tabs.Screen
+      name="booking"
+      options={{
+        title: "Book Now",
+        tabBarIcon: ({ color }) => <Calendar size={24} color={color} />,
+      }}
+    />
+    <Tabs.Screen
+      name="contact"
+      options={{
+        title: "Contact",
+        tabBarIcon: ({ color }) => <Phone size={24} color={color} />,
+      }}
+    />
+  </Tabs>
+);
+}
+app/(tabs)/index.tsx (Home Screen)
+import React from "react";
+import {
+StyleSheet,
+Text,
+View,
+ScrollView,
+Image,
+TouchableOpacity,
+Dimensions,
+} from "react-native";
+import { useRouter } from "expo-router";
+import { ChevronRight, Sparkles } from "lucide-react-native";
+import colors from "@/constants/colors";
+import { products } from "@/constants/products";
+
+const { width } = Dimensions.get("window");
+
+export default function HomeScreen() {
+const router = useRouter();
+const featuredProducts = products.slice(0, 4);
+
+return (
+  <View style={styles.container}>
+    <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={styles.heroSection}>
+        <View style={styles.heroContent}>
+          <View style={styles.logoContainer}>
+            <View style={styles.logoBadge}>
+              <Sparkles size={32} color={colors.gold} />
+            </View>
+            <Text style={styles.brandName}>Luxury Sofa Creations</Text>
+            <Text style={styles.tagline}>
+              Bring your own design into your Sofa & Beds
+            </Text>
+          </View>
+
+          <TouchableOpacity
+            style={styles.ctaButton}
+            onPress={() => router.push("/(tabs)/booking")}
+          >
+            <Text style={styles.ctaButtonText}>Book Consultation</Text>
+            <ChevronRight size={20} color={colors.primary} />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Featured Collection</Text>
+          <TouchableOpacity onPress={() => router.push("/(tabs)/products")}>
+            <Text style={styles.viewAll}>View All</Text>
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.productsScroll}
+        >
+          {featuredProducts.map((product) => (
+            <TouchableOpacity
+              key={product.id}
+              style={styles.productCard}
+              activeOpacity={0.9}
+            >
+              <Image
+                source={{ uri: product.image }}
+                style={styles.productImage}
+                resizeMode="cover"
+              />
+              <View style={styles.productInfo}>
+                <Text style={styles.productCategory}>
+                  {product.category.toUpperCase()}
+                </Text>
+                <Text style={styles.productName}>{product.name}</Text>
+                <Text style={styles.productPrice}>{product.price}</Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </View>
+
+      <View style={styles.section}>
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>Custom Design Service</Text>
+          <Text style={styles.infoText}>
+            We bring your vision to life. Every piece is handcrafted to your
+            exact specifications. Choose your fabrics, colors, and dimensions.
+          </Text>
+          <TouchableOpacity
+            style={styles.learnMoreButton}
+            onPress={() => router.push("/(tabs)/booking")}
+          >
+            <Text style={styles.learnMoreText}>Get Started</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Why Choose Us</Text>
+        <View style={styles.featuresGrid}>
+          <View style={styles.featureItem}>
+            <Text style={styles.featureIcon}>✨</Text>
+            <Text style={styles.featureTitle}>Premium Quality</Text>
+            <Text style={styles.featureText}>
+              Handcrafted with finest materials
+            </Text>
+          </View>
+          <View style={styles.featureItem}>
+            <Text style={styles.featureIcon}>🎨</Text>
+            <Text style={styles.featureTitle}>Custom Design</Text>
+            <Text style={styles.featureText}>Tailored to your vision</Text>
+          </View>
+          <View style={styles.featureItem}>
+            <Text style={styles.featureIcon}>🛠️</Text>
+            <Text style={styles.featureTitle}>Expert Craftsmanship</Text>
+            <Text style={styles.featureText}>Years of experience</Text>
+          </View>
+          <View style={styles.featureItem}>
+            <Text style={styles.featureIcon}>💎</Text>
+            <Text style={styles.featureTitle}>Luxury Finishes</Text>
+            <Text style={styles.featureText}>Attention to every detail</Text>
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.bottomSpacing} />
+    </ScrollView>
+  </View>
+);
+}
+
+const styles = StyleSheet.create({
+container: {
+  flex: 1,
+  backgroundColor: colors.background,
+},
+heroSection: {
+  backgroundColor: colors.primary,
+  paddingBottom: 32,
+  borderBottomWidth: 1,
+  borderBottomColor: colors.gold,
+},
+heroContent: {
+  paddingHorizontal: 24,
+  paddingTop: 56,
+  paddingBottom: 16,
+},
+logoContainer: {
+  alignItems: "center",
+  marginBottom: 32,
+},
+logoBadge: {
+  width: 80,
+  height: 80,
+  borderRadius: 40,
+  backgroundColor: colors.secondary,
+  borderWidth: 2,
+  borderColor: colors.gold,
+  alignItems: "center",
+  justifyContent: "center",
+  marginBottom: 16,
+},
+brandName: {
+  fontSize: 28,
+  fontWeight: "700",
+  color: colors.white,
+  textAlign: "center",
+  marginBottom: 8,
+  letterSpacing: 0.5,
+},
+tagline: {
+  fontSize: 14,
+  color: colors.lightGold,
+  textAlign: "center",
+  letterSpacing: 0.3,
+},
+ctaButton: {
+  backgroundColor: colors.gold,
+  paddingVertical: 16,
+  paddingHorizontal: 32,
+  borderRadius: 12,
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 8,
+},
+ctaButtonText: {
+  fontSize: 16,
+  fontWeight: "700",
+  color: colors.primary,
+  letterSpacing: 0.5,
+},
+section: {
+  paddingHorizontal: 24,
+  paddingTop: 32,
+},
+sectionHeader: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  marginBottom: 20,
+},
+sectionTitle: {
+  fontSize: 22,
+  fontWeight: "700",
+  color: colors.white,
+  letterSpacing: 0.3,
+},
+viewAll: {
+  fontSize: 14,
+  color: colors.gold,
+  fontWeight: "600",
+},
+productsScroll: {
+  paddingRight: 24,
+},
+productCard: {
+  width: width * 0.7,
+  marginRight: 16,
+  backgroundColor: colors.primary,
+  borderRadius: 16,
+  overflow: "hidden",
+  borderWidth: 1,
+  borderColor: colors.secondary,
+},
+productImage: {
+  width: "100%",
+  height: 220,
+  backgroundColor: colors.secondary,
+},
+productInfo: {
+  padding: 16,
+},
+productCategory: {
+  fontSize: 11,
+  color: colors.gold,
+  fontWeight: "700",
+  letterSpacing: 1,
+  marginBottom: 6,
+},
+productName: {
+  fontSize: 18,
+  fontWeight: "700",
+  color: colors.white,
+  marginBottom: 8,
+},
+productPrice: {
+  fontSize: 14,
+  color: colors.lightGold,
+  fontWeight: "600",
+},
+infoCard: {
+  backgroundColor: colors.secondary,
+  borderRadius: 16,
+  padding: 24,
+  borderWidth: 1,
+  borderColor: colors.gold,
+},
+infoTitle: {
+  fontSize: 20,
+  fontWeight: "700",
+  color: colors.gold,
+  marginBottom: 12,
+},
+infoText: {
+  fontSize: 15,
+  color: colors.lightGray,
+  lineHeight: 24,
+  marginBottom: 20,
+},
+learnMoreButton: {
+  backgroundColor: colors.gold,
+  paddingVertical: 12,
+  paddingHorizontal: 24,
+  borderRadius: 8,
+  alignSelf: "flex-start",
+},
+learnMoreText: {
+  fontSize: 14,
+  fontWeight: "700",
+  color: colors.primary,
+},
+featuresGrid: {
+  flexDirection: "row",
+  flexWrap: "wrap",
+  marginTop: 16,
+  gap: 16,
+},
+featureItem: {
+  width: (width - 72) / 2,
+  backgroundColor: colors.primary,
+  borderRadius: 12,
+  padding: 20,
+  borderWidth: 1,
+  borderColor: colors.secondary,
+},
+featureIcon: {
+  fontSize: 32,
+  marginBottom: 12,
+},
+featureTitle: {
+  fontSize: 16,
+  fontWeight: "700",
+  color: colors.white,
+  marginBottom: 6,
+},
+featureText: {
+  fontSize: 13,
+  color: colors.gray,
+  lineHeight: 18,
+},
+bottomSpacing: {
+  height: 40,
+},
+});
+app/(tabs)/products.tsx
+import React, { useState } from "react";
+import {
+StyleSheet,
+Text,
+View,
+ScrollView,
+Image,
+TouchableOpacity,
+Dimensions,
+Modal,
+} from "react-native";
+import { X, Check } from "lucide-react-native";
+import colors from "@/constants/colors";
+import { products, Product } from "@/constants/products";
+
+const { width } = Dimensions.get("window");
+const ITEM_WIDTH = (width - 48) / 2;
+
+export default function ProductsScreen() {
+const [selectedCategory, setSelectedCategory] = useState<
+  "all" | "sofa" | "bed"
+>("all");
+const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+const filteredProducts =
+  selectedCategory === "all"
+    ? products
+    : products.filter((p) => p.category === selectedCategory);
+
+return (
+  <View style={styles.container}>
+    <View style={styles.header}>
+      <Text style={styles.headerTitle}>Our Collection</Text>
+      <Text style={styles.headerSubtitle}>Luxury Furniture</Text>
+    </View>
+
+    <View style={styles.filterContainer}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.filterScroll}
+      >
+        <TouchableOpacity
+          style={[
+            styles.filterButton,
+            selectedCategory === "all" && styles.filterButtonActive,
+          ]}
+          onPress={() => setSelectedCategory("all")}
+        >
+          <Text
+            style={[
+              styles.filterText,
+              selectedCategory === "all" && styles.filterTextActive,
+            ]}
+          >
+            All
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            styles.filterButton,
+            selectedCategory === "sofa" && styles.filterButtonActive,
+          ]}
+          onPress={() => setSelectedCategory("sofa")}
+        >
+          <Text
+            style={[
+              styles.filterText,
+              selectedCategory === "sofa" && styles.filterTextActive,
+            ]}
+          >
+            Sofas
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            styles.filterButton,
+            selectedCategory === "bed" && styles.filterButtonActive,
+          ]}
+          onPress={() => setSelectedCategory("bed")}
+        >
+          <Text
+            style={[
+              styles.filterText,
+              selectedCategory === "bed" && styles.filterTextActive,
+            ]}
+          >
+            Beds
+          </Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </View>
+
+    <ScrollView
+      style={styles.content}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={styles.scrollContent}
+    >
+      <View style={styles.grid}>
+        {filteredProducts.map((product) => (
+          <TouchableOpacity
+            key={product.id}
+            style={styles.productCard}
+            onPress={() => setSelectedProduct(product)}
+            activeOpacity={0.9}
+          >
+            <Image
+              source={{ uri: product.image }}
+              style={styles.productImage}
+              resizeMode="cover"
+            />
+            <View style={styles.productInfo}>
+              <Text style={styles.productCategory}>
+                {product.category.toUpperCase()}
+              </Text>
+              <Text style={styles.productName} numberOfLines={2}>
+                {product.name}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        ))}
+      </View>
+      <View style={styles.bottomSpacing} />
+    </ScrollView>
+
+    <Modal
+      visible={!!selectedProduct}
+      animationType="slide"
+      presentationStyle="pageSheet"
+      onRequestClose={() => setSelectedProduct(null)}
+    >
+      {selectedProduct && (
+        <View style={styles.modalContainer}>
+          <View style={styles.modalHeader}>
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={() => setSelectedProduct(null)}
+            >
+              <X size={24} color={colors.white} />
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <Image
+              source={{ uri: selectedProduct.image }}
+              style={styles.modalImage}
+              resizeMode="cover"
+            />
+
+            <View style={styles.modalContent}>
+              <Text style={styles.modalCategory}>
+                {selectedProduct.category.toUpperCase()}
+              </Text>
+              <Text style={styles.modalTitle}>{selectedProduct.name}</Text>
+              <Text style={styles.modalPrice}>{selectedProduct.price}</Text>
+
+              <View style={styles.divider} />
+
+              <Text style={styles.modalSectionTitle}>Description</Text>
+              <Text style={styles.modalDescription}>
+                {selectedProduct.description}
+              </Text>
+
+              <View style={styles.divider} />
+
+              <Text style={styles.modalSectionTitle}>Features</Text>
+              <View style={styles.featuresList}>
+                {selectedProduct.features.map((feature, index) => (
+                  <View key={index} style={styles.featureItem}>
+                    <Check size={18} color={colors.gold} />
+                    <Text style={styles.featureText}>{feature}</Text>
+                  </View>
+                ))}
+              </View>
+
+              <TouchableOpacity
+                style={styles.inquireButton}
+                onPress={() => {
+                  setSelectedProduct(null);
+                }}
+              >
+                <Text style={styles.inquireButtonText}>Inquire Now</Text>
+              </TouchableOpacity>
+
+              <View style={styles.bottomSpacing} />
+            </View>
+          </ScrollView>
+        </View>
+      )}
+    </Modal>
+  </View>
+);
+}
+
+const styles = StyleSheet.create({
+container: {
+  flex: 1,
+  backgroundColor: colors.background,
+},
+header: {
+  paddingHorizontal: 24,
+  paddingTop: 56,
+  paddingBottom: 16,
+  backgroundColor: colors.primary,
+  borderBottomWidth: 1,
+  borderBottomColor: colors.secondary,
+},
+headerTitle: {
+  fontSize: 32,
+  fontWeight: "700",
+  color: colors.white,
+  marginBottom: 4,
+},
+headerSubtitle: {
+  fontSize: 14,
+  color: colors.gold,
+  fontWeight: "600",
+  letterSpacing: 1,
+},
+filterContainer: {
+  backgroundColor: colors.primary,
+  paddingVertical: 16,
+  borderBottomWidth: 1,
+  borderBottomColor: colors.secondary,
+},
+filterScroll: {
+  paddingHorizontal: 24,
+  gap: 12,
+},
+filterButton: {
+  paddingHorizontal: 24,
+  paddingVertical: 10,
+  borderRadius: 20,
+  backgroundColor: colors.secondary,
+  borderWidth: 1,
+  borderColor: colors.secondary,
+},
+filterButtonActive: {
+  backgroundColor: colors.gold,
+  borderColor: colors.gold,
+},
+filterText: {
+  fontSize: 14,
+  fontWeight: "600",
+  color: colors.gray,
+},
+filterTextActive: {
+  color: colors.primary,
+},
+content: {
+  flex: 1,
+},
+scrollContent: {
+  paddingTop: 16,
+},
+grid: {
+  flexDirection: "row",
+  flexWrap: "wrap",
+  paddingHorizontal: 16,
+  gap: 16,
+},
+productCard: {
+  width: ITEM_WIDTH,
+  backgroundColor: colors.primary,
+  borderRadius: 12,
+  overflow: "hidden",
+  borderWidth: 1,
+  borderColor: colors.secondary,
+},
+productImage: {
+  width: "100%",
+  height: ITEM_WIDTH * 1.1,
+  backgroundColor: colors.secondary,
+},
+productInfo: {
+  padding: 12,
+},
+productCategory: {
+  fontSiz
